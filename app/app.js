@@ -167,7 +167,7 @@ function Hero({
 }
 // 頭の上に小さく名前を付けたマリオ／ルイージ
 const HERO_NAMES = {
-  mario: "ゆーくん",
+  mario: "まーくん",
   luigi: "みっちゃん"
 };
 function NamedHero({
@@ -739,7 +739,7 @@ const CROWN_PAL = {
   R: "#e52521",
   B: "#2038ec"
 };
-// 王様のゆーくん：王冠と、白い毛皮の縁どりの赤いマント
+// 王様のまーくん：王冠と、白い毛皮の縁どりの赤いマント
 function KingHero({
   px = 3,
   pose = "",
@@ -798,7 +798,7 @@ function KingHero({
     style: {
       position: "relative"
     },
-    title: "\u738B\u69D8\u306E\u3086\u30FC\u304F\u3093"
+    title: "\u738B\u69D8\u306E\u307E\u30FC\u304F\u3093"
   }), /*#__PURE__*/React.createElement(Pixel, {
     rows: CROWN,
     palette: CROWN_PAL,
@@ -1752,7 +1752,7 @@ function CastleClear({
       lineHeight: 1.5,
       textAlign: "left"
     }
-  }, "\u3042\u308A\u304C\u3068\u3046 \u3086\u30FC\u304F\u3093\uFF01", /*#__PURE__*/React.createElement("br", null), "\u3067\u3082 \u30D4\u30FC\u30C1\u59EB\u306F \u3079\u3064\u306E\u57CE\u306B \u3044\u308B\u3088\u2026") : mode === "thanks" ?
+  }, "\u3042\u308A\u304C\u3068\u3046 \u307E\u30FC\u304F\u3093\uFF01", /*#__PURE__*/React.createElement("br", null), "\u3067\u3082 \u30D4\u30FC\u30C1\u59EB\u306F \u3079\u3064\u306E\u57CE\u306B \u3044\u308B\u3088\u2026") : mode === "thanks" ?
   /*#__PURE__*/
   /* 救出後：ピーチの代わりに宝箱（裏仕様：9割以上を10回で開く。回数はどこにも出さない） */
   React.createElement(React.Fragment, null, (() => {
@@ -1834,9 +1834,9 @@ function CastleClear({
       color: "#1f1a14",
       whiteSpace: "nowrap"
     }
-  }, rescue ? "ありがとう ゆーくん！" : "また来てくれたのね！")), treasure && treasure.got &&
+  }, rescue ? "ありがとう まーくん！" : "また来てくれたのね！")), treasure && treasure.got &&
   /*#__PURE__*/
-  /* 宝を手に入れたシーン：ふたが開いて王冠が飛び出したあと、金色の画面に王様のゆーくん */
+  /* 宝を手に入れたシーン：ふたが開いて王冠が飛び出したあと、金色の画面に王様のまーくん */
   React.createElement("div", {
     className: "treasure-scene",
     style: {
@@ -1927,7 +1927,7 @@ function CastleClear({
       letterSpacing: 1,
       color: "#c83c78"
     }
-  }, "THANK YOU YU-KUN!"))), /*#__PURE__*/React.createElement("div", {
+  }, "THANK YOU MA-KUN!"))), /*#__PURE__*/React.createElement("div", {
     className: "clear-title castle-title",
     style: {
       fontSize: 26,
@@ -2522,7 +2522,7 @@ function App() {
   // ── 総合テストの修了バッジ表示 ──
   const examGoldCount = examSlots.filter(s => s === "gold").length;
   const examComplete = examSlots.length >= EXAM_SLOTS; // 5枠コンプ
-  // 裏仕様：かめおの城を累計10回クリア（＝ピーチ救出の5回＋その後の5回）で宝箱が開き、トップのゆーくんが王冠と赤いマントに
+  // 裏仕様：かめおの城を累計10回クリア（＝ピーチ救出の5回＋その後の5回）で宝箱が開き、トップのまーくんが王冠と赤いマントに
   const TREASURE_NEED = EXAM_SLOTS; // 救出後にクリアする回数
   const [treasure, setTreasure] = useState(() => {
     try {

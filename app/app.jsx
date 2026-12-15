@@ -200,7 +200,7 @@ function Hero({ who = "mario", px = 3, pose = "", style }) {
   return <Pixel rows={HERO} palette={PALETTES[who]} px={px} style={style} className={"hero " + pose} title={HERO_NAMES[who]} />;
 }
 // 頭の上に小さく名前を付けたマリオ／ルイージ
-const HERO_NAMES = { mario: "ゆーくん", luigi: "みっちゃん" };
+const HERO_NAMES = { mario: "まーくん", luigi: "みっちゃん" };
 function NamedHero({ who, style, king = false, onClick, ...rest }) {
   return (
     <span onClick={onClick} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: king ? 9 : 5, ...(onClick ? { cursor: "pointer" } : null) }}>
@@ -419,7 +419,7 @@ const CROWN = [
   "YYYYYYYYY",
 ];
 const CROWN_PAL = { Y: "#f8c800", R: "#e52521", B: "#2038ec" };
-// 王様のゆーくん：王冠と、白い毛皮の縁どりの赤いマント
+// 王様のまーくん：王冠と、白い毛皮の縁どりの赤いマント
 function KingHero({ px = 3, pose = "", style }) {
   return (
     <span className={"hero " + pose} style={{ position: "relative", display: "inline-block", width: 12 * px, height: 16 * px, ...style }}>
@@ -428,7 +428,7 @@ function KingHero({ px = 3, pose = "", style }) {
         <rect x="1.5" y="0" width="13" height="2" fill="#ffffff" />
         <rect x="4" y="0.6" width="1" height="0.8" fill="#1a1a1a" /><rect x="8" y="0.6" width="1" height="0.8" fill="#1a1a1a" /><rect x="12" y="0.6" width="1" height="0.8" fill="#1a1a1a" />
       </svg>
-      <Pixel rows={HERO} palette={PALETTES.mario} px={px} style={{ position: "relative" }} title="王様のゆーくん" />
+      <Pixel rows={HERO} palette={PALETTES.mario} px={px} style={{ position: "relative" }} title="王様のまーくん" />
       <Pixel rows={CROWN} palette={CROWN_PAL} px={px * 0.8} style={{ position: "absolute", left: 3.2 * px, top: -3.4 * px }} />
     </span>
   );
@@ -763,7 +763,7 @@ function CastleClear({ gold, mode = "another", remaining = 0, treasure = null })
         {mode === "another" ? (
           /* まだ救出前：ピーチは別の城に */
           <span className="peach-in" style={{ position: "absolute", left: 70, right: 8, top: 14, background: "#fff", border: "2px solid #3b2a1a", borderRadius: 8, padding: "5px 8px", fontSize: 11.5, fontWeight: 800, color: "#1f1a14", lineHeight: 1.5, textAlign: "left" }}>
-            ありがとう ゆーくん！<br />でも ピーチ姫は べつの城に いるよ…
+            ありがとう まーくん！<br />でも ピーチ姫は べつの城に いるよ…
           </span>
         ) : mode === "thanks" ? (
           /* 救出後：ピーチの代わりに宝箱（裏仕様：9割以上を10回で開く。回数はどこにも出さない） */
@@ -798,12 +798,12 @@ function CastleClear({ gold, mode = "another", remaining = 0, treasure = null })
               <Pixel rows={PEACH} palette={PALETTES.peach} px={3} />
             </div>
             <span className="peach-in" style={{ position: "absolute", right: 52, top: 18, background: "#fff", border: "2px solid #f878b0", borderRadius: 8, padding: "2px 8px", fontSize: 11.5, fontWeight: 800, color: "#1f1a14", whiteSpace: "nowrap" }}>
-              {rescue ? "ありがとう ゆーくん！" : "また来てくれたのね！"}
+              {rescue ? "ありがとう まーくん！" : "また来てくれたのね！"}
             </span>
           </>
         )}
         {treasure && treasure.got && (
-          /* 宝を手に入れたシーン：ふたが開いて王冠が飛び出したあと、金色の画面に王様のゆーくん */
+          /* 宝を手に入れたシーン：ふたが開いて王冠が飛び出したあと、金色の画面に王様のまーくん */
           <div className="treasure-scene" style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 45%, #fff6c0, #f8c800 70%, #d98e00)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             <span className="treasure-sparkle" style={{ fontSize: 26 }}>✨</span>
             <div style={{ display: "flex", alignItems: "flex-end", gap: 12, marginTop: 6 }}>
@@ -822,7 +822,7 @@ function CastleClear({ gold, mode = "another", remaining = 0, treasure = null })
               <Hero who="mario" px={3} pose="idle" />
               <Pixel rows={PEACH} palette={PALETTES.peach} px={3} className="hero idle" style={{ animationDelay: ".3s" }} />
             </div>
-            <div style={{ marginTop: 8, fontSize: 14, fontWeight: 900, letterSpacing: 1, color: "#c83c78" }}>THANK YOU YU-KUN!</div>
+            <div style={{ marginTop: 8, fontSize: 14, fontWeight: 900, letterSpacing: 1, color: "#c83c78" }}>THANK YOU MA-KUN!</div>
           </div>
         )}
       </div>
@@ -1187,7 +1187,7 @@ export default function App() {
   // ── 総合テストの修了バッジ表示 ──
   const examGoldCount = examSlots.filter((s) => s === "gold").length;
   const examComplete = examSlots.length >= EXAM_SLOTS;                 // 5枠コンプ
-  // 裏仕様：かめおの城を累計10回クリア（＝ピーチ救出の5回＋その後の5回）で宝箱が開き、トップのゆーくんが王冠と赤いマントに
+  // 裏仕様：かめおの城を累計10回クリア（＝ピーチ救出の5回＋その後の5回）で宝箱が開き、トップのまーくんが王冠と赤いマントに
   const TREASURE_NEED = EXAM_SLOTS;  // 救出後にクリアする回数
   const [treasure, setTreasure] = useState(() => { try { return +localStorage.getItem("kankouji-treasure") || 0; } catch { return 0; } });
   useEffect(() => { try { localStorage.setItem("kankouji-treasure", String(treasure)); } catch (e) {} }, [treasure]);
